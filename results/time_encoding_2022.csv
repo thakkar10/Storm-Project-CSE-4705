@@ -1,0 +1,5 @@
+Unnamed: 0,Model,Time encoding,Precision,Recall,Macro-F1,Average precision
+0,Balanced logistic regression,Ordinary month/hour,0.1033,0.6361,0.5238,0.1984
+1,Balanced logistic regression,Circular month/hour,0.104,0.6351,0.5249,0.1984
+2,Balanced random forest,Ordinary month/hour,0.1513,0.4902,0.5818,0.228
+3,Balanced random forest,Circular month/hour,0.1565,0.5023,0.5861,0.2541

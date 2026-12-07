@@ -1,0 +1,4 @@
+Unnamed: 0,Model,Accuracy,Precision,Recall,Macro-F1,Average precision,False alarms,Missed high impact,Detected high impact
+0,Dummy baseline,0.9618,0.0,0.0,0.4903,0.0382,0,1995,0
+1,Balanced logistic regression,0.7754,0.1033,0.6361,0.5238,0.1984,11017,726,1269
+2,Balanced random forest,0.8756,0.1513,0.4902,0.5818,0.228,5486,1017,978

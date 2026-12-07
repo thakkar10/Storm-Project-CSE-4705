@@ -1,0 +1,34 @@
+{
+  "training_year": 2021,
+  "validation_year": 2022,
+  "test_year": 2024,
+  "selected_model": "Random forest (circular time)",
+  "selected_cutoff": 0.7,
+  "selection_rule": "2022 validation: circular forest had higher AP; cutoff maximized macro-F1 among seven tested cutoffs",
+  "inputs": [
+    "EVENT_TYPE",
+    "STATE",
+    "MONTH",
+    "HOUR"
+  ],
+  "damage_threshold_nominal_usd": 100000,
+  "unknown_labels": "excluded from supervised evaluation, reported separately",
+  "refit_before_test": false,
+  "2023_role": "previously inspected development data, not a held-out test",
+  "comparison_cutoffs": {
+    "Dummy baseline": 0.5,
+    "Logistic regression": 0.5,
+    "Random forest (ordinary time)": 0.6,
+    "Random forest (circular time)": 0.7
+  },
+  "forest_parameters": {
+    "n_estimators": 200,
+    "max_depth": 12,
+    "min_samples_leaf": 10,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "test_file": "StormEvents_details-ftp_v1.0_d2024_c20261119.csv.gz",
+  "test_file_sha256": "c8cd847ae2e0feaf6966b531e2d221cc0649f76393953ca3ba2d1443ff7a1cfb",
+  "recorded_before_first_2024_evaluation": true
+}

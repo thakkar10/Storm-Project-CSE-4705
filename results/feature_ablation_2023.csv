@@ -1,0 +1,4 @@
+Unnamed: 0,Features,Precision,Recall,Macro-F1,Average precision
+0,Event type only,0.11,0.433,0.542,0.139
+1,Event type + time,0.112,0.463,0.543,0.181
+2,Event type + time + state,0.198,0.472,0.613,0.239

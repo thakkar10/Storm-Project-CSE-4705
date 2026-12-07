@@ -1,0 +1,50 @@
+EVENT_TYPE,Records,Actual_high_impact,False_alarms,Missed_high_impact,Recall
+Astronomical Low Tide,17,1,0,1,0.0
+Avalanche,26,19,0,19,0.0
+Blizzard,246,10,0,10,0.0
+Coastal Flood,323,16,0,16,0.0
+Cold/Wind Chill,568,30,0,30,0.0
+Debris Flow,171,6,0,6,0.0
+Dense Fog,677,19,0,19,0.0
+Drought,2404,18,0,18,0.0
+Dust Devil,5,2,0,2,0.0
+Dust Storm,66,8,0,8,0.0
+Excessive Heat,1994,69,0,69,0.0
+Extreme Cold/Wind Chill,413,8,0,8,0.0
+Flash Flood,4661,311,0,311,0.0
+Flood,2472,126,0,126,0.0
+Freezing Fog,5,2,0,2,0.0
+Frost/Freeze,345,0,0,0,
+Funnel Cloud,247,0,0,0,
+Hail,6076,184,0,184,0.0
+Heat,1919,127,5,45,0.6456692913385826
+Heavy Rain,885,4,0,4,0.0
+Heavy Snow,1853,11,0,11,0.0
+High Surf,109,12,0,12,0.0
+High Wind,2977,67,0,67,0.0
+Hurricane (Typhoon),53,40,0,33,0.175
+Ice Storm,102,13,0,13,0.0
+Lake-Effect Snow,123,16,0,16,0.0
+Lightning,179,67,4,63,0.05970149253731343
+Marine Dense Fog,2,0,0,0,
+Marine Hail,16,0,0,0,
+Marine High Wind,64,0,0,0,
+Marine Hurricane/Typhoon,11,0,0,0,
+Marine Strong Wind,3,2,0,2,0.0
+Marine Thunderstorm Wind,1509,0,0,0,
+Marine Tropical Depression,1,0,0,0,
+Marine Tropical Storm,74,0,0,0,
+Rip Current,71,66,5,0,1.0
+Seiche,3,0,0,0,
+Sleet,6,0,0,0,
+Sneakerwave,15,2,0,2,0.0
+Storm Surge/Tide,60,6,0,6,0.0
+Strong Wind,787,39,0,39,0.0
+Thunderstorm Wind,14457,421,0,421,0.0
+Tornado,1762,441,958,63,0.8571428571428571
+Tropical Depression,34,0,0,0,
+Tropical Storm,391,131,0,131,0.0
+Waterspout,168,0,0,0,
+Wildfire,283,101,0,101,0.0
+Winter Storm,1571,24,0,24,0.0
+Winter Weather,2719,53,0,53,0.0
