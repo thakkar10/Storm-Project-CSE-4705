@@ -1,0 +1,10 @@
+{
+  "purpose": "Post-test diagnosis, not a new blinded model-selection experiment",
+  "original_model_changed": false,
+  "original_2025_predictions_changed": false,
+  "followup_training_year": 2021,
+  "followup_validation_year": 2022,
+  "test_rule": "No modified model is evaluated on 2025. This year has now been examined and cannot be advertised as a fresh holdout for subsequent changes.",
+  "learning_curve_limit": "One deterministic nested sample per size; larger cohort also removes the forecast-availability restriction because this classifier has no weather input.",
+  "gust_limit": "Reported gust audit is not an independent impact label or forecast verification benchmark. Estimated reports are analyzed separately from measured reports."
+}

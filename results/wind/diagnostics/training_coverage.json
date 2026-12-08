@@ -1,0 +1,11 @@
+{
+  "training_records": 1000,
+  "training_high_impact": 35,
+  "training_positive_episodes": 33,
+  "training_counties": 654,
+  "training_positive_counties": 34,
+  "test_high_impact": 311,
+  "high_impact_test_records_in_counties_absent_from_training": 209,
+  "high_impact_test_records_without_a_positive_training_example_in_same_county": 307,
+  "caveat": "County ID is not a direct predictor. County totals act as context. Geographic coverage is evidence of limited experience, not proof of the cause of each error."
+}
