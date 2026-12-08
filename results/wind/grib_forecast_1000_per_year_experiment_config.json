@@ -1,0 +1,19 @@
+{
+  "training_year": 2021,
+  "validation_year": 2022,
+  "threshold": 0.5,
+  "cohort": "County-based Thunderstorm Wind records with known outcomes",
+  "comparison": "Identical eligible records for both forests; missing county context is imputed using training medians.",
+  "excluded_inputs": [
+    "reported gust",
+    "damage",
+    "casualties",
+    "narratives",
+    "event IDs",
+    "episode IDs"
+  ],
+  "evaluation_status": "Development validation only, not a new held-out test.",
+  "forecast_pilot": true,
+  "input_file": "/workspace/scratch/1e48c92daeaa/storm_project/results/wind/grib_forecast_1000_per_year.csv",
+  "county_vintage": "2019 Census estimates, released 2020"
+}

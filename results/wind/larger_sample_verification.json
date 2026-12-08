@@ -1,0 +1,21 @@
+{
+  "requested_records": 2000,
+  "matched_records": 1995,
+  "training_records": 1000,
+  "validation_records": 995,
+  "training_high_impact": 35,
+  "validation_high_impact": 24,
+  "shared_episodes": 0,
+  "checks_passed": [
+    "unique event IDs",
+    "original source availability before cutoff",
+    "six-hour prediction cutoff",
+    "forecast valid hour",
+    "grid distance <=2200m",
+    "confusion-matrix totals",
+    "selection dataset SHA256",
+    "saved-model validation-score reproduction",
+    "saved-model prediction CLI"
+  ],
+  "fresh_test_completed": false
+}

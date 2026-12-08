@@ -1,0 +1,17 @@
+{
+  "sample_per_year": 1000,
+  "training_year": 2021,
+  "validation_year": 2022,
+  "sampling": "SHA256 order of 42:event_id, natural prevalence; same sample rule as Zarr pilot",
+  "cutoff_hours_before_event": 6,
+  "extra_model_age_hours": 2,
+  "quantization": "float16 to match Zarr pilot",
+  "source": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/",
+  "availability": "Original GRIB GET Last-Modified must lie between model initialization and prediction cutoff",
+  "forecast_valid_time": "Whole hour preceding reported event UTC",
+  "limitations": [
+    "Event occurrence, time, and location assumed known retrospectively.",
+    "Development validation only. 2024 was already examined.",
+    "S3 metadata is not a full dissemination log."
+  ]
+}

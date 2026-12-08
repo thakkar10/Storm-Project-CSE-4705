@@ -1,0 +1,26 @@
+{
+  "status": "Validation-selected candidate only; no fresh test evaluation yet",
+  "training_year": 2021,
+  "validation_year": 2022,
+  "model_selection": "Highest validation average precision among the three fixed random forests; first listed wins an exact tie",
+  "cutoff_selection": "Highest validation macro-F1 on cutoffs 0.05 through 0.95 by 0.05; ties use higher recall then lower cutoff",
+  "model_index": 2,
+  "model_name": "State + circular time + county context",
+  "cutoff": 0.55,
+  "validation_average_precision": 0.0840969511598092,
+  "validation_macro_f1": 0.5394396493043265,
+  "validation_recall": 0.125,
+  "bootstrap": "Paired resampling of validation EPISODE_ID groups; percentile intervals are exploratory and unadjusted for model selection",
+  "source_file": "grib_forecast_1000_per_year.csv",
+  "source_sha256": "4f15b5f17ed621da5711bb4aa6ae475d3ea267eb1bf9f45278c9e708d39deb08",
+  "predictions_sha256": "459299ea0a3f5653f6b6b7f27c7a6ef975f64a8f3f2a6b7b96b8cfc1528bdbe4",
+  "forest_parameters": {
+    "n_estimators": 200,
+    "max_depth": 12,
+    "min_samples_leaf": 10,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "original_2024_status": "Already examined; cannot serve as a fresh test of this extension",
+  "deployment": "Not a calibrated or operational warning model"
+}
