@@ -227,3 +227,6 @@ data/raw/*
 !data/raw/.gitignore
 data/weather_cache/
 
+
+# Locally exported model bundles
+models/wind/*.joblib
