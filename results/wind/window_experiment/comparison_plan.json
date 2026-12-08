@@ -1,0 +1,44 @@
+{
+  "created_utc": "2026-12-08T04:15:32.357470+00:00",
+  "primary_metric": "2022 validation average precision",
+  "fixed_cutoff": 0.55,
+  "train_year": 2021,
+  "validation_year": 2022,
+  "radius_m": 10000,
+  "forecast_offsets_hours": [
+    -1,
+    0,
+    1
+  ],
+  "variants": [
+    "County context only",
+    "Original point gust",
+    "10-km area maximum at anchor",
+    "Point maximum across three hourly valid times",
+    "Area maximum across the same three valid times"
+  ],
+  "forest_parameters": {
+    "n_estimators": 200,
+    "max_depth": 12,
+    "min_samples_leaf": 10,
+    "class_weight": "balanced",
+    "random_state": 42
+  },
+  "bootstrap_replicates": 500,
+  "bootstrap_unit": "EPISODE_ID",
+  "hyperparameter_search": false,
+  "new_2025_evaluation": false,
+  "note": "Follow-up development prompted by previously examined test errors. Report gains as validation-only findings.",
+  "extraction_script_sha256": "254deb1a0a2dbf60cd6f21add53f475f5cf931f05022b5596fddd5675ead25fe",
+  "comparison_script_sha256": "a8d131f0ded68ca9db0119e8b030af38314faaed3882e60399ace3bcf9e24b7f",
+  "secondary_classifier": {
+    "family": "Balanced logistic regression",
+    "C": 1,
+    "max_iter": 2000,
+    "random_state": 42,
+    "reason": "Diagnosed generalization gap; compare fixed regularization on the identical feature representations",
+    "search": false
+  },
+  "secondary_plan_added_utc": "2026-12-08T04:18:48.410749+00:00",
+  "secondary_script_sha256": "3693bf4232e7a43a65145b71b3446a29b3da5f0f468b167680fecba42d8c3c1a"
+}
