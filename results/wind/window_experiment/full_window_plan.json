@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-12-08T04:13:43.440452+00:00",
+  "source_sha256": "4f15b5f17ed621da5711bb4aa6ae475d3ea267eb1bf9f45278c9e708d39deb08",
+  "radius_m": 10000,
+  "valid_hour_offsets": [
+    -1,
+    0,
+    1
+  ],
+  "forecast_run": "Unchanged from the original matched event",
+  "cutoff": "Same six-hour cutoff; all three original forecast files must have been archived by that cutoff",
+  "schema": {
+    "reference_group": "https://hrrrzarr.s3.amazonaws.com/sfc/20210818/20210818_09z_fcst.zarr/surface/GUST",
+    "field_dtype": "<f2",
+    "time_dtype": "<f8",
+    "grid_shape": [
+      1059,
+      1799
+    ],
+    "chunk_shape_yx": [
+      150,
+      150
+    ],
+    "checks": "Each forecast run time array is read and matched to actual valid hours; each extracted baseline point must exactly reproduce the prior independent match."
+  },
+  "variants": [
+    "County context only",
+    "Original point gust",
+    "10-km maximum at original hour",
+    "Nearest-point maximum across three valid hours",
+    "10-km maximum across three valid hours"
+  ],
+  "forest_settings": "Same 200-tree, depth-12, leaf-10 balanced forest; no radius/window/hyperparameter search",
+  "primary_comparison": "Average precision on identical successfully matched 2022 validation records",
+  "status": "Follow-up development after the 2025 failure was inspected; no modified model is tested on 2025"
+}

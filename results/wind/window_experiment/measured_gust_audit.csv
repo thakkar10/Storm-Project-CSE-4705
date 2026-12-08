@@ -1,0 +1,5 @@
+Representation,Measured_reports,Median_forecast_mps,Median_reported_mps,Spearman_correlation
+Original point gust,302,9.8671875,27.265532,0.028539189399668274
+Area maximum: 10 km,302,12.19921875,27.265532,0.012728979829714625
+Time maximum: three hourly forecasts,302,12.26953125,27.265532,0.03706254407990267
+Area and time maximum,302,15.6015625,27.265532,0.05514976466866914

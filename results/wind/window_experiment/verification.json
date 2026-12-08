@@ -1,0 +1,12 @@
+{
+  "records": 1995,
+  "matched": 1983,
+  "excluded": 12,
+  "original_point_values_exact": true,
+  "maxima_monotonic": true,
+  "source_publication_before_cutoff": true,
+  "unique_event_ids": true,
+  "development_years_only": true,
+  "original_artifacts_unchanged": 6,
+  "source_sha256": "5abc15a8128c082d38607c32ef0e2cff8b2b19055b60ef554352576535e72b4e"
+}

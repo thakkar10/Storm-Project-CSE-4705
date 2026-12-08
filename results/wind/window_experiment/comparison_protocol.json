@@ -1,0 +1,12 @@
+{
+  "training_year": 2021,
+  "validation_year": 2022,
+  "forecast_features": "One representation at a time; same county/time features and forest settings",
+  "fixed_comparison_cutoff": 0.55,
+  "primary_metric": "Average precision",
+  "interval_note": "Exploratory paired episode-bootstrap percentile intervals, not adjusted for multiple comparisons or model selection.",
+  "model_status": "Development candidates only. No modified model is scored on the examined 2025 period.",
+  "original_test_artifacts_preserved": true,
+  "original_model_bundles_preserved": true,
+  "source_sha256": "5abc15a8128c082d38607c32ef0e2cff8b2b19055b60ef554352576535e72b4e"
+}

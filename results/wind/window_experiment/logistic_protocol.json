@@ -1,0 +1,12 @@
+{
+  "purpose": "Secondary fixed regularization check motivated by the diagnosed training/generalization gap",
+  "C": 1,
+  "class_weight": "balanced",
+  "max_iter": 2000,
+  "random_state": 42,
+  "cutoff": 0.55,
+  "preprocessing": "Training-only median imputation, scaling, and categorical encoding",
+  "search": false,
+  "test_2025_used": false,
+  "status": "Follow-up development; not an independently tested replacement"
+}
