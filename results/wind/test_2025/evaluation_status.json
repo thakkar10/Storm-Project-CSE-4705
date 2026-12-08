@@ -1,0 +1,16 @@
+{
+  "status": "Separate 2025 temporal evaluation completed; research model, not operationally validated",
+  "test_year": 2025,
+  "model_sha256_before": "21510a2412654fb4fab740701dddb788a7eaf27bf66f94f0f80455691142ab0f",
+  "model_sha256_after": "21510a2412654fb4fab740701dddb788a7eaf27bf66f94f0f80455691142ab0f",
+  "model_unchanged": true,
+  "no_refit": true,
+  "no_threshold_tuning": true,
+  "cutoff": 0.55,
+  "test_plan_sha256": "025746f4ce7befe7e4b72d9ecd82ab677786c9d9816731a89ddb86a040460b20",
+  "source_sha256": "dfa4627401446932774886035c4921f339ca74fe69d505bed319751553d739b9",
+  "source_manifest": "data/test_2025_manifest.json",
+  "prior_exposure": "2025 appeared in proposal-level dataset exploration for other storm types. This selected wind classifier has not been fitted, selected, or scored using 2025 wind outcomes. Report this as a separate temporal evaluation, not a wholly unseen dataset across the entire project.",
+  "cohort_note": "Full eligible 2025 county-based wind cohort; no forecast-availability filter because selected model has no weather input.",
+  "metrics_file": "results/wind/test_2025/metrics.csv"
+}

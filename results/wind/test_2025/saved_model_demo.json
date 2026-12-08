@@ -1,0 +1,8 @@
+{
+  "prediction": "Low impact",
+  "model_score": 0.13807296997137894,
+  "cutoff": 0.55,
+  "uses_forecast_gust": false,
+  "interpretation": "Uncalibrated research score, not a real-world impact probability.",
+  "evaluation_status": "Separate 2025 temporal evaluation completed; research model, not operationally validated"
+}

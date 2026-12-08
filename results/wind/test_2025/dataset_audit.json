@@ -1,0 +1,31 @@
+{
+  "raw_records": 73505,
+  "county_thunderstorm_wind_records": 21931,
+  "conus_records": 21855,
+  "excluded_outside_conus_or_missing_coordinates": 76,
+  "labeled_records": 16021,
+  "low_impact": 15710,
+  "high_impact": 311,
+  "unknown": 5834,
+  "population_available": 16021,
+  "housing_available": 16018,
+  "unseen_state_records": 14,
+  "shared_event_ids": 0,
+  "shared_episode_ids": 0,
+  "months_present": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "county_vintage": "2019 estimates released in 2020",
+  "cohort_note": "Full eligible 2025 county-based wind cohort; no forecast-availability filter because selected model has no weather input."
+}
