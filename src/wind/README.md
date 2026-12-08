@@ -153,3 +153,69 @@ output identifies whether the selected model uses forecast gusts. Its score
 is uncalibrated and must not be presented as an actual probability of harm.
 Saved .joblib bundles are kept locally and can be recreated from the checked-in
 code and dataset. No language-model API is involved.
+
+## Gust area and time summaries
+
+```bash
+python src/wind/build_gust_windows.py --limit 10
+python src/wind/build_gust_windows.py
+python src/wind/compare_gust_windows.py
+```
+
+This follow-up uses only the existing 2021/2022 development sample. It compares
+county context alone, the original point gust, a 10-km disk maximum at the
+original valid hour, a nearest-point maximum across three hourly forecast
+valid times, and a disk maximum across those same times. The valid times are
+one hour before, at, and one hour after the original anchor hour. These are
+three hourly samples, not a continuous maximum over every moment in time.
+The location and approximate storm time remain retrospective assumptions.
+
+All values come from the same forecast initialization used originally. All
+three original GRIB objects must have archive timestamps before the original
+prediction cutoff. Every run's actual time-coordinate array is checked; every
+original point value must exactly reproduce the previous independent match.
+The fixed HRRR grid and float16 surface-GUST chunk layout are verified against
+an actual archive schema and the documented archive format. Nearby chunks
+are loaded when a disk crosses a chunk boundary. Missing or late files cause
+the entire record to be excluded from every comparison equally.
+
+No radius, window size, or classifier hyperparameter search is performed.
+The comparison uses the same fixed forest settings and a common 0.55 cutoff;
+average precision is the primary ranking comparison. Cutoff tradeoffs and
+paired episode-bootstrap intervals are exploratory development analysis.
+New development bundles have separate names. The original saved models and
+2025 test artifacts are fingerprinted and must remain unchanged. No revised
+model is evaluated on 2025, which has already been examined.
+
+Outputs are in results/wind/window_experiment. Downloads resume from cached
+responses and successful record checkpoints, with one process and a global
+two-request-per-second limit. Large raw weather chunks stay out of GitHub.
+
+
+## Completed separate 2025 evaluation
+
+The frozen county-context candidate was evaluated on all eligible labeled
+2025 CONUS thunderstorm-wind records. The cutoff stayed 0.55 and the model
+was not refitted. The test plan records prior proposal-level exposure to
+2025 data and the difference between the full eligible test cohort and the
+forecast-matched development cohort. Results are in results/wind/test_2025.
+The test detected 16 of 311 high-impact events among 16,021 labeled records,
+with 644 false alarms. This is weak performance, not operational validation.
+
+To reproduce the recorded result after cloning the repository:
+
+```bash
+python src/wind/export_wind_model.py fit --forecast-file results/wind/grib_forecast_1000_per_year.csv --output models/wind/selected_candidate.joblib
+python data/download_test_2025.py
+python src/wind/evaluate_2025.py --reproduce
+```
+
+The initial test used the exact saved model hash recorded in its pre-scoring
+plan. Reproduction checks every event score and metric against the published
+outputs, allowing regenerated bundle bytes to differ across software/platform
+serialization. It does not tune the model or cutoff. The original test script
+also saved an annotated evaluated_candidate.joblib bundle with unchanged
+predictions; the original selected_candidate.joblib remains unchanged.
+
+The subsequent diagnostic and window experiments are follow-up development.
+They must not reuse 2025 as a fresh blind test for modified models.

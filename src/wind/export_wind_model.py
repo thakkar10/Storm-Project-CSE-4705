@@ -59,6 +59,6 @@ def main():
         print(json.dumps(dict(prediction='High impact' if score>=cutoff else 'Low impact',model_score=score,
               cutoff=cutoff,uses_forecast_gust='FORECAST_GUST_MPS' in bundle['numeric_features'],
               interpretation='Uncalibrated research score, not a real-world impact probability.',
-              evaluation_status=bundle['selection']['status']),indent=2))
+              evaluation_status=bundle.get('evaluation',{}).get('status',bundle['selection']['status'])),indent=2))
 
 if __name__=='__main__':main()
