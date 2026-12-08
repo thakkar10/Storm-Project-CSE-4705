@@ -1,0 +1,36 @@
+{
+  "created_utc": "2026-12-08T03:39:23.964416+00:00",
+  "test_year": 2025,
+  "model_file": "models/wind/selected_candidate.joblib",
+  "model_sha256": "21510a2412654fb4fab740701dddb788a7eaf27bf66f94f0f80455691142ab0f",
+  "selection_file": "results/wind/grib_forecast_1000_per_year_validation_selection.json",
+  "selection_sha256": "4e418929af4863983a6674acd0eb69bf4ffd5e007288588e8152d98d24360e14",
+  "county_context_sha256": "9ca251a448eb6c10133ab7c29a30ea32f9ee81893e16f4a28524c1b68beb4fb9",
+  "classifier": "Existing forest trained on 1000 matched 2021 wind events; no refit",
+  "cutoff": 0.55,
+  "features": "STATE, circular MONTH/HOUR, log 2019 population/housing; no gust input",
+  "cohort": "All 2025 Thunderstorm Wind records with CZ_TYPE C, known impact labels, BEGIN_LAT 24..50 and BEGIN_LON -125..-66, inclusive",
+  "label_rule": "High: available nominal property/crop damage >=100000 USD or any direct/indirect injuries/deaths. Low: both damage values known, combined damage <100000 and no casualties. Otherwise unknown.",
+  "comparison": "Frozen candidate vs always-low baseline on identical eligible records",
+  "evaluation": [
+    "high-impact precision",
+    "high-impact recall",
+    "macro-F1",
+    "average precision",
+    "confusion matrix",
+    "500 EPISODE_ID bootstrap intervals",
+    "state-level error summary"
+  ],
+  "rules": [
+    "Do not retrain or select thresholds using 2025 outcomes.",
+    "Reject event/episode overlap with the recorded 2021/2022 development cohort.",
+    "Freeze the downloaded NOAA revision and checksum before parsing the dataset.",
+    "Use the existing county-context table and fitted preprocessing unchanged.",
+    "Evaluate full eligible cohort without a weather-availability filter because this selected model has no weather inputs.",
+    "Acknowledge that test cohort differs from the forecast-matched development sample."
+  ],
+  "prior_exposure": "2025 appeared in proposal-level dataset exploration for other storm types. This selected wind classifier has not been fitted, selected, or scored using 2025 wind outcomes. Report this as a separate temporal evaluation, not a wholly unseen dataset across the entire project.",
+  "test_source_manifest": "data/test_2025_manifest.json",
+  "test_source_manifest_sha256": "19a5de417ad10d4bbacc36f4408a3f1ee4c66b7a7278c16f0f2f4c9e48dd10ec",
+  "evaluation_script_sha256": "e0bbf22f730e027ed3957138fdd2f91c2cefe721cec18eb86d0124e5f2bd5d8d"
+}
