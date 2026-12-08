@@ -78,4 +78,7 @@ A separate Python workflow explores forecast wind gusts and county population
 and housing without changing the original all-event results. See
 [src/wind/README.md](src/wind/README.md) for sources, timing checks, sampling,
 limitations, and commands. This extension uses 2021 training and 2022 development
-validation; it has no new held-out evaluation yet.
+validation. Its frozen county-context candidate was separately evaluated on
+2025, with weak results: 16 of 311 high-impact events detected and 644 false
+alarms among 16,021 labeled records. See results/wind/test_2025. Follow-up gust
+window experiments remain development-only and do not change that result.

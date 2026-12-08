@@ -230,3 +230,6 @@ data/weather_cache/
 
 # Locally exported model bundles
 models/wind/*.joblib
+
+# Per-workspace preservation snapshot for development runs
+results/wind/window_experiment/preserved_artifacts.json
