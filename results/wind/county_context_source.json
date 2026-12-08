@@ -1,0 +1,6 @@
+{
+  "population_source": "https://www2.census.gov/programs-surveys/popest/datasets/2010-2019/counties/totals/co-est2019-alldata.csv",
+  "housing_source": "https://www2.census.gov/programs-surveys/popest/tables/2010-2019/housing/totals/CO-EST2019-ANNHU.xlsx",
+  "vintage": "Census Population Estimates Program 2019, released 2020",
+  "notes": "Exact Census names link housing totals to FIPS; storm records join only on county FIPS."
+}

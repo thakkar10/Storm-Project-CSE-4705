@@ -1,0 +1,5 @@
+Model,Train_records,Validation_records,Train_high_impact,Validation_high_impact,Threshold,Average_precision,Precision,Recall,Macro_F1,TN,FP,FN,TP
+Majority baseline,250,245,11,5,0.5,0.02040816326530612,0.0,0.0,0.4948453608247423,240,0,5,0
+State + circular time,250,245,11,5,0.5,0.040153298502270236,0.01818181818181818,0.2,0.44922480620155036,186,54,4,1
+State + circular time + county context,250,245,11,5,0.5,0.021317320218428477,0.0,0.0,0.44819819819819817,199,41,5,0
+State + circular time + county context + forecast gust,250,245,11,5,0.5,0.024328481505388286,0.0,0.0,0.4731182795698925,220,20,5,0

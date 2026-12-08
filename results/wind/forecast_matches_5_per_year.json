@@ -1,0 +1,16 @@
+{
+  "sample_per_year": 5,
+  "seed": 42,
+  "sampling": "SHA256 order of 42:event_id; natural class distribution",
+  "prediction_hours_before_event": 6,
+  "additional_model_age_hours": 2,
+  "valid_time": "Floor event UTC to preceding whole hour; instantaneous forecast gust at that hour",
+  "source": "https://hrrrzarr.s3.amazonaws.com/",
+  "availability_check": "Original NOAA GRIB S3 Last-Modified must be between run initialization and prediction cutoff",
+  "limits": [
+    "Pilot development validation only; 2024 already examined.",
+    "Event location and occurrence are assumed known; not an operational six-hour warning system.",
+    "S3 metadata is archival evidence, not a complete original dissemination log.",
+    "Zarr is a repackaged forecast; upstream GRIB timestamp does not establish original Zarr availability."
+  ]
+}
