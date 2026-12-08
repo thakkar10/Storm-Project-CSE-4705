@@ -71,3 +71,11 @@ Missing outcomes can bias the labeled sample. Four coarse inputs provide limited
 - [scikit-learn](https://scikit-learn.org/stable/), [pandas](https://pandas.pydata.org/), [NumPy](https://numpy.org/), and [Matplotlib](https://matplotlib.org/)
 
 Final report, presentation, and confirmed individual contribution statements are prepared separately and are not yet included here.
+
+## Wind and county feature extension
+
+A separate Python workflow explores forecast wind gusts and county population
+and housing without changing the original all-event results. See
+[src/wind/README.md](src/wind/README.md) for sources, timing checks, sampling,
+limitations, and commands. This extension uses 2021 training and 2022 development
+validation; it has no new held-out evaluation yet.

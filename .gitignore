@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# NOAA source data and local forecast cache
+data/raw/*
+!data/raw/.gitignore
+data/weather_cache/
+
