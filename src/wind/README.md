@@ -98,3 +98,32 @@ Requests are limited to two per second with bounded backoff; avoid running
 multiple download processes simultaneously. An initial larger download was
 stopped after throttling. Its incomplete checkpoints are kept only in the
 ignored local weather cache, not as evaluation results.
+
+## Larger forecast sample
+
+```bash
+python src/wind/match_grib_gusts.py --per-year 1000 --workers 2
+python src/wind/compare_county_features.py --forecast-file results/wind/grib_forecast_1000_per_year.csv
+python src/wind/analyze_forecast_validation.py --forecast-file results/wind/grib_forecast_1000_per_year.csv
+```
+
+The expanded downloader uses NOAA's GRIB message inventory and HTTP byte
+ranges to retrieve only the surface gust field. It checks the encoded model
+reference time, valid time, parameter, units, grid, and original GRIB response
+Last-Modified. Ten independently decoded events exactly matched the earlier
+Zarr gusts and projected grid distances. GRIB gusts are rounded to float16 to
+match the pilot's storage precision. The larger sample reuses compatible,
+verified cached matches and saves provenance for both extraction methods.
+Only one downloader should run at a time. The global rate limit remains two
+requests per second with bounded retry backoff. Rerunning resumes successful
+matches; failed matches are retried. A sample is complete only when the full
+joined CSV and coverage table are written.
+
+Before inspecting the larger sample's scores, the selection rule was fixed:
+choose the random forest with the highest 2022 average precision, then choose
+its cutoff by macro-F1 on a 0.05 to 0.95 grid. Ties use higher recall then
+lower cutoff. These are validation choices, not test results. The analysis
+also compares all variants at the fixed 0.5 cutoff and exports paired
+EPISODE_ID bootstrap intervals for average precision and differences. These
+intervals describe validation uncertainty and do not correct for model
+selection. A separate test evaluation is still required before final claims.

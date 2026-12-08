@@ -27,10 +27,10 @@ HTTP = None
 REQUEST_LOCK = threading.Lock()
 LAST_REQUEST = 0.0
 
-def fetch(url, head=False):
+def fetch(url, head=False, byte_range=None):
     """Cache exact bytes and headers so a completed pilot can run offline."""
     global LAST_REQUEST
-    key = hashlib.sha256((('HEAD ' if head else 'GET ') + url).encode()).hexdigest()
+    key = hashlib.sha256((('HEAD ' if head else 'GET ') + url + (f' RANGE {byte_range}' if byte_range else '')).encode()).hexdigest()
     path = CACHE / key
     meta = CACHE / (key + '.json')
     if meta.exists() and (head or path.exists()):
@@ -42,7 +42,8 @@ def fetch(url, head=False):
                 if delay > 0:
                     time.sleep(delay)
                 LAST_REQUEST = time.monotonic()
-            response = HTTP.request('HEAD' if head else 'GET', url)
+            response = HTTP.request('HEAD' if head else 'GET', url,
+                                    headers={'Range': f'bytes={byte_range}'} if byte_range else None)
             response.raise_for_status()
             break
         except (httpx.TimeoutException, httpx.NetworkError, httpx.HTTPStatusError) as error:
@@ -54,9 +55,12 @@ def fetch(url, head=False):
             if delay > 30:
                 raise RuntimeError('Server requested a longer pause; retry this cached run later.') from error
             time.sleep(delay)
+    if byte_range and (response.status_code != 206 or not response.headers.get('Content-Range', '').startswith(f'bytes {byte_range}/')):
+        raise ValueError('Server did not honor the requested byte range.')
     payload = b'' if head else response.content
     info = {'url': url, 'last_modified': response.headers.get('Last-Modified'),
             'etag': response.headers.get('ETag'), 'bytes': len(payload),
+            'content_range': response.headers.get('Content-Range'),
             'retrieved_utc': datetime.now(timezone.utc).isoformat(),
             'sha256': hashlib.sha256(payload).hexdigest()}
     # Each URL has an independent cache entry; replace files atomically.
