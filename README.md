@@ -61,7 +61,7 @@ Circular time improved random-forest validation average precision from 0.2280 to
 
 ## Scope and limitations
 
-Missing outcomes can bias the labeled sample. Four coarse inputs provide limited event-specific information. The selected cutoff misses all high-impact wind, flash-flood, and hail cases in this test. Real-time availability of the recorded inputs was not established. The original proposal's sourced language-model briefs, county joins, and forecast/satellite inputs were not implemented.
+Missing outcomes can bias the labeled sample. Four coarse inputs provide limited event-specific information. The selected cutoff misses all high-impact wind, flash-flood, and hail cases in this test. Real-time availability of the recorded inputs was not established. The original all-event comparison did not implement the proposal's language-model briefs, county joins, or forecast/satellite inputs. A separate wind-focused county and forecast-gust extension is described below.
 
 ## Sources
 
