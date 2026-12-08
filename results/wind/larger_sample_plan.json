@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-12-08T03:19:01.549925+00:00",
+  "sample_per_year": 1000,
+  "years": [
+    2021,
+    2022
+  ],
+  "sampler": "SHA256 order of 42:event_id, natural prevalence, known labels, CONUS coordinates",
+  "purpose": "Expand feasibility sample from 500 requested events to 2000; no test data added",
+  "model_comparison": "Majority baseline, state/circular time forest, forest plus county context, forest plus county context and forecast gust",
+  "forest_settings": {
+    "trees": 200,
+    "max_depth": 12,
+    "min_samples_leaf": 10,
+    "class_weight": "balanced",
+    "seed": 42
+  },
+  "fixed_comparison_cutoff": 0.5,
+  "selection": "Highest validation AP among three forests; choose its macro-F1-maximizing cutoff from 0.05:0.05:0.95; ties favor recall then smaller cutoff",
+  "uncertainty": "500 paired bootstrap resamples of EPISODE_ID groups",
+  "rules": [
+    "No tuning on 2024, which was already examined.",
+    "No observed gusts, narratives, damage, or casualties as predictors.",
+    "All model variants use the same successfully matched records.",
+    "Rainfall and temperature remain outside this wind-focused extension."
+  ],
+  "analysis_script_sha256": "45d66172f17686b4940dfc3bc540dbbf9823c55b27b4f0befed510cabb5ec066"
+}

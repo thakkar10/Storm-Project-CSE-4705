@@ -1,0 +1,15 @@
+{
+  "records_compared": 10,
+  "matched_records": 10,
+  "maximum_gust_difference_mps": 0.0,
+  "maximum_grid_distance_difference_m": 0.0,
+  "precision": "GRIB gusts quantized to float16, matching Zarr",
+  "checks": [
+    "surface GUST parameter and units",
+    "model reference time",
+    "forecast valid time and lead",
+    "original GRIB publication timestamp before cutoff",
+    "nearest grid distance <=2200m",
+    "exact gust agreement with prior independent Zarr extraction"
+  ]
+}
