@@ -8,13 +8,8 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from sklearn.compose import ColumnTransformer
-from sklearn.dummy import DummyClassifier
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.impute import SimpleImputer
 from sklearn.metrics import PrecisionRecallDisplay, average_precision_score, precision_score, recall_score, f1_score, confusion_matrix
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder
+from wind_model import prepare_features, build_model, TIME_FEATURES, CONTEXT_FEATURES
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(os.environ.get('WIND_RESULTS_DIR', ROOT / 'results/wind'))
@@ -29,24 +24,14 @@ def main():
     if args.forecast_file:
         data = data[data.STATUS.eq('matched') & data.FORECAST_GUST_MPS.notna()].copy()
     data = data[data.HIGH_IMPACT.notna()].copy()
-    month = data.BEGIN_YEARMONTH % 100
-    hour = data.BEGIN_TIME // 100
-    if not month.between(1, 12).all() or not hour.between(0, 23).all():
-        raise ValueError('Unexpected month/hour values; inspect before modeling.')
-    for name, values, period, offset in [('MONTH', month, 12, 1), ('HOUR', hour, 24, 0)]:
-        data[name + '_SIN'] = np.sin(2 * np.pi * (values - offset) / period)
-        data[name + '_COS'] = np.cos(2 * np.pi * (values - offset) / period)
-    for field in ['POPULATION_2019', 'HOUSING_UNITS_2019']:
-        if (data[field].dropna() < 0).any():
-            raise ValueError('Negative county total.')
-        data['LOG_' + field] = np.log1p(data[field])
+    data = prepare_features(data)
     train, valid = data[data.YEAR.eq(2021)], data[data.YEAR.eq(2022)]
     if train.HIGH_IMPACT.nunique() != 2 or valid.HIGH_IMPACT.nunique() != 2:
         raise ValueError('Both classes must be present in training and validation.')
     if set(train.EPISODE_ID) & set(valid.EPISODE_ID):
         raise ValueError('Episodes overlap between training and validation.')
-    time_features = ['MONTH_SIN', 'MONTH_COS', 'HOUR_SIN', 'HOUR_COS']
-    context_features = ['LOG_POPULATION_2019', 'LOG_HOUSING_UNITS_2019']
+    time_features = TIME_FEATURES
+    context_features = CONTEXT_FEATURES
     variants = [('Majority baseline', time_features, True),
                 ('State + circular time', time_features, False),
                 ('State + circular time + county context', time_features + context_features, False)]
@@ -57,14 +42,7 @@ def main():
     curve_scores = {}
     predictions = valid[['EVENT_ID', 'EPISODE_ID', 'YEAR', 'HIGH_IMPACT']].copy()
     for index, (name, numeric, dummy) in enumerate(variants):
-        prep = ColumnTransformer([
-            ('state', OneHotEncoder(handle_unknown='ignore'), ['STATE']),
-            ('numeric', SimpleImputer(strategy='median', add_indicator=True), numeric),
-        ])
-        classifier = (DummyClassifier(strategy='most_frequent') if dummy else
-                      RandomForestClassifier(n_estimators=200, max_depth=12,
-                          min_samples_leaf=10, class_weight='balanced', random_state=42, n_jobs=-1))
-        model = Pipeline([('prepare', prep), ('classifier', classifier)])
+        model = build_model(numeric, dummy=dummy)
         features = ['STATE'] + numeric
         model.fit(train[features], train.HIGH_IMPACT.astype(int))
         scores = model.predict_proba(valid[features])[:, 1]

@@ -127,3 +127,29 @@ also compares all variants at the fixed 0.5 cutoff and exports paired
 EPISODE_ID bootstrap intervals for average precision and differences. These
 intervals describe validation uncertainty and do not correct for model
 selection. A separate test evaluation is still required before final claims.
+
+
+## Saved-model research demo
+
+After running the comparison and validation analysis, export the selected
+candidate and run the fictional example scenario:
+
+```bash
+python src/wind/export_wind_model.py fit --forecast-file results/wind/grib_forecast_1000_per_year.csv --output models/wind/selected_candidate.joblib
+python src/wind/export_wind_model.py predict --model models/wind/selected_candidate.joblib --input examples/wind_scenario.json
+```
+
+The export script refits only the 2021 training records and checks that every
+2022 validation score exactly reproduces the recorded scores within 1e-12.
+Feature preparation is shared with the comparison script. Exporting does
+not train on validation data. The bundle records the selected cutoff, source
+hash, training-ID hash, and scikit-learn version. It is a validation-selected
+candidate until a separate test evaluation is completed.
+
+The JSON example is fictional, not a live weather request. Month and hour
+are local standard time at the assumed event, county totals are 2019 Census
+values, and gusts must be historical/model-consistent forecasts in m/s. The
+output identifies whether the selected model uses forecast gusts. Its score
+is uncalibrated and must not be presented as an actual probability of harm.
+Saved .joblib bundles are kept locally and can be recreated from the checked-in
+code and dataset. No language-model API is involved.
