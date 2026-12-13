@@ -15,4 +15,6 @@ Each raw file has 51 columns. Models use event type, state, month, and starting 
 
 High impact means any reported injury/death or at least USD 100,000 in available property plus crop damage. Low impact requires both damage amounts to be known, a sum below the threshold, and zero casualties. Other outcomes remain unknown. Dollar amounts are nominal, not adjusted for inflation. Damage estimates and incomplete reporting limit the labels.
 
-Raw files are downloaded rather than embedded in git. This keeps the exact dataset reproducible without bloating repository history. NOAA can revise files; check the manifest rather than silently substituting newer revisions.
+The raw files are stored outside Git. If the downloader fails, use the exact URLs in `manifest.json` or obtain copies of those same revisions from the team. Put the compressed files in `data/raw/` under the filenames listed in the manifest, then rerun `python data/download_data.py` to verify their SHA-256 checksums. NOAA can revise these files, so a newer revision may produce different results.
+
+For the separate 2025 wind test, use `python data/download_test_2025.py` and the exact file in `test_2025_manifest.json`. The same manual setup applies if that download fails.

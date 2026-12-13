@@ -19,7 +19,8 @@ def main():
         temporary=TARGET.with_suffix(TARGET.suffix+'.part')
         with urllib.request.urlopen(URL,timeout=120) as response,temporary.open('wb') as stream:
             modified=response.headers.get('Last-Modified')
-            while chunk:=response.read(1024*1024):stream.write(chunk)
+            while chunk := response.read(1024 * 1024):
+                stream.write(chunk)
         digest=hashlib.sha256(temporary.read_bytes()).hexdigest()
         if expected and digest!=expected['sha256']:
             temporary.unlink()
@@ -29,11 +30,13 @@ def main():
         digest=hashlib.sha256(TARGET.read_bytes()).hexdigest()
         modified=None
     if expected:
-        if digest!=expected['sha256']:raise ValueError('Local test source checksum differs from manifest.')
+        if digest != expected['sha256']:
+            raise ValueError('Local test source checksum differs from manifest.')
     else:
         MANIFEST.write_text(json.dumps(dict(year=2025,filename=FILENAME,url=URL,sha256=digest,
             bytes=TARGET.stat().st_size,retrieved_utc=datetime.now(timezone.utc).isoformat(),
             last_modified=modified,selection='Latest listed details revision for 2025 at first retrieval; filename and checksum frozen before parsing outcomes.'),indent=2))
     print(f'Frozen 2025 source: {TARGET.name}; {TARGET.stat().st_size:,} bytes; SHA256 {digest}')
 
-if __name__=='__main__':main()
+if __name__ == '__main__':
+    main()
