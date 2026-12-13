@@ -126,7 +126,7 @@ lower cutoff. These are validation choices, not test results. The analysis
 also compares all variants at the fixed 0.5 cutoff and exports paired
 EPISODE_ID bootstrap intervals for average precision and differences. These
 intervals describe validation uncertainty and do not correct for model
-selection. A separate test evaluation is still required before final claims.
+selection. See the 2025 evaluation below for performance on a separate year.
 
 
 ## Saved-model research demo
@@ -157,10 +157,12 @@ code and dataset. No language-model API is involved.
 ## Gust area and time summaries
 
 ```bash
-python src/wind/build_gust_windows.py --limit 10
-python src/wind/build_gust_windows.py
 python src/wind/compare_gust_windows.py
+python src/wind/verify_gust_windows.py
+python src/wind/compare_window_logistic.py
 ```
+
+These commands use the checked-in feature CSV, so they can run without downloading forecasts. Run the forest comparison before the verifier. It creates the local checksum snapshot that the verifier reads. To rebuild the feature CSV from the archive, run `python src/wind/build_gust_windows.py`.
 
 This follow-up uses only the existing 2021/2022 development sample. It compares
 county context alone, the original point gust, a 10-km disk maximum at the

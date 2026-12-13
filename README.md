@@ -29,6 +29,8 @@ python data/download_data.py
 MPLBACKEND=Agg python src/run_analysis.py
 ```
 
+If NOAA is unavailable, see [manual dataset setup](data/README.md#dataset) for the exact revisions and checksum steps.
+
 On Windows, activate with `.venv\Scripts\activate`; set `MPLBACKEND` separately if needed. The script reads `data/raw/` and writes `results/`. To use another location, set `STORM_DATA_DIR` and `STORM_RESULTS_DIR`. For the notebook on a local Jupyter installation, launch Jupyter from the repository root; Jupyter itself is an optional installation.
 
 ## Run in Colab
@@ -70,7 +72,7 @@ Missing outcomes can bias the labeled sample. Four coarse inputs provide limited
 - [NOAA CSV format documentation](https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/Storm-Data-Bulk-csv-Format.pdf)
 - [scikit-learn](https://scikit-learn.org/stable/), [pandas](https://pandas.pydata.org/), [NumPy](https://numpy.org/), and [Matplotlib](https://matplotlib.org/)
 
-Final report, presentation, and confirmed individual contribution statements are prepared separately and are not yet included here.
+The final report and slides are separate course deliverables.
 
 ## Wind and county feature extension
 

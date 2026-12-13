@@ -21,7 +21,8 @@ VARIANTS=[('County context only',None),('Original point gust','GUST_POINT_MPS'),
 
 
 def metric(y,s,cutoff):
-    predicted=s>=cutoff;tn,fp,fn,tp=confusion_matrix(y,predicted,labels=[0,1]).ravel()
+    predicted=s>=cutoff
+    tn,fp,fn,tp=confusion_matrix(y,predicted,labels=[0,1]).ravel()
     return dict(Threshold=float(cutoff),Average_precision=average_precision_score(y,s),
         Precision=precision_score(y,predicted,zero_division=0),Recall=recall_score(y,predicted),
         Macro_F1=f1_score(y,predicted,average='macro'),TN=int(tn),FP=int(fp),FN=int(fn),TP=int(tp))
@@ -44,12 +45,19 @@ def main():
     data=pd.read_csv(OUT/'full_window_features.csv',dtype={'COUNTY_FIPS':str})
     accepted=data[data.WINDOW_STATUS.eq('matched')&data.HIGH_IMPACT.notna()].copy()
     for feature in [f for _,f in VARIANTS if f]:
-        if accepted[feature].isna().any():raise ValueError('Missing summary on a supposedly matched record')
+        if accepted[feature].isna().any():
+            raise ValueError('Missing summary on a supposedly matched record')
     prepared=prepare_features(accepted)
-    train=prepared[prepared.YEAR.eq(2021)];valid=prepared[prepared.YEAR.eq(2022)]
-    if set(train.EPISODE_ID)&set(valid.EPISODE_ID):raise ValueError('Episode overlap')
-    if train.HIGH_IMPACT.nunique()!=2 or valid.HIGH_IMPACT.nunique()!=2:raise ValueError('Both classes needed')
-    y=valid.HIGH_IMPACT.astype(int).to_numpy();rows=[];thresholds=[];all_scores={}
+    train=prepared[prepared.YEAR.eq(2021)]
+    valid=prepared[prepared.YEAR.eq(2022)]
+    if set(train.EPISODE_ID)&set(valid.EPISODE_ID):
+        raise ValueError('Episode overlap')
+    if train.HIGH_IMPACT.nunique()!=2 or valid.HIGH_IMPACT.nunique()!=2:
+        raise ValueError('Both classes needed')
+    y=valid.HIGH_IMPACT.astype(int).to_numpy()
+    rows=[]
+    thresholds=[]
+    all_scores={}
     predictions=valid[['EVENT_ID','EPISODE_ID','YEAR','HIGH_IMPACT']].copy().reset_index(drop=True)
     fig,ax=plt.subplots(figsize=(10,6))
     for index,(name,feature) in enumerate(VARIANTS):
@@ -57,7 +65,8 @@ def main():
         model=build_model(numeric)
         model.fit(train[['STATE']+numeric],train.HIGH_IMPACT.astype(int))
         scores=model.predict_proba(valid[['STATE']+numeric])[:,1]
-        all_scores[index]=scores;predictions[f'model_{index}_score']=scores
+        all_scores[index]=scores
+        predictions[f'model_{index}_score']=scores
         rows.append(dict(Model_index=index,Model=name,Train_records=len(train),Train_high_impact=int(train.HIGH_IMPACT.sum()),
                          Validation_records=len(valid),Validation_high_impact=int(y.sum()),**metric(y,scores,.55)))
         for cutoff in np.round(np.arange(.05,1,.05),2):
@@ -68,26 +77,35 @@ def main():
         path.parent.mkdir(parents=True,exist_ok=True)
         joblib.dump(dict(model=model,numeric_features=numeric,feature=feature,name=name,
                         status='Follow-up development only, not independently tested',fixed_comparison_cutoff=.55),path,compress=3)
-    metrics=pd.DataFrame(rows);metrics.to_csv(OUT/'validation_comparison.csv',index=False)
+    metrics=pd.DataFrame(rows)
+    metrics.to_csv(OUT/'validation_comparison.csv',index=False)
     pd.DataFrame(thresholds).to_csv(OUT/'validation_cutoff_tradeoffs.csv',index=False)
     predictions.to_csv(OUT/'validation_predictions.csv.gz',index=False,compression='gzip')
     ax.axhline(y.mean(),color='gray',linestyle='--',label=f'Prevalence ({y.mean():.3f})')
     ax.set_title(f'Follow-up 2022 validation: {len(valid)} records, {int(y.sum())} high-impact cases')
-    ax.legend(fontsize=8);fig.tight_layout();fig.savefig(OUT/'validation_precision_recall.png',dpi=170);plt.close(fig)
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(OUT/'validation_precision_recall.png',dpi=170)
+    plt.close(fig)
     # Paired episode bootstrap: all variants receive the same resampled records.
     groups=[g.index.to_numpy() for _,g in predictions.groupby('EPISODE_ID',sort=True)]
-    rng=np.random.default_rng(42);boot=[]
+    rng=np.random.default_rng(42)
+    boot=[]
     for rep in range(500):
         indices=np.concatenate([groups[i] for i in rng.integers(0,len(groups),size=len(groups))])
-        if np.unique(y[indices]).size!=2:continue
+        if np.unique(y[indices]).size!=2:
+            continue
         ap={i:average_precision_score(y[indices],s[indices]) for i,s in all_scores.items()}
         record={'Replicate':rep}
         for i in range(len(VARIANTS)):
             record[f'AP_{i}']=ap[i]
-            if i>0:record[f'Difference_{i}_vs_county']=ap[i]-ap[0]
-            if i>1:record[f'Difference_{i}_vs_point']=ap[i]-ap[1]
+            if i>0:
+                record[f'Difference_{i}_vs_county']=ap[i]-ap[0]
+            if i>1:
+                record[f'Difference_{i}_vs_point']=ap[i]-ap[1]
         boot.append(record)
-    bootstrap=pd.DataFrame(boot);bootstrap.to_csv(OUT/'episode_bootstrap.csv',index=False)
+    bootstrap=pd.DataFrame(boot)
+    bootstrap.to_csv(OUT/'episode_bootstrap.csv',index=False)
     intervals=[]
     for field in bootstrap.columns.drop('Replicate'):
         low,high=bootstrap[field].quantile([.025,.975])
@@ -113,10 +131,13 @@ def main():
         original_test_artifacts_preserved=True,original_model_bundles_preserved=True,
         source_sha256=hashlib.sha256((OUT/'full_window_features.csv').read_bytes()).hexdigest())
     (OUT/'comparison_protocol.json').write_text(json.dumps(protocol,indent=2))
-    check_preserved();print(metrics.to_string(index=False));print(pd.DataFrame(intervals).to_string(index=False))
+    check_preserved()
+    print(metrics.to_string(index=False))
+    print(pd.DataFrame(intervals).to_string(index=False))
     print(pd.DataFrame(audit).to_string(index=False))
     from compare_window_logistic import main as compare_logistic
     compare_logistic()
     check_preserved()
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    main()
