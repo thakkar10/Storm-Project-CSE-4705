@@ -10,7 +10,7 @@ RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 import pandas as pd
 from pathlib import Path
 
-# Find and load the uploaded 2023 storm records.
+# Start with 2023 for exploratory analysis.
 file_path = next(
     DATA_DIR.glob("StormEvents_details* d2023*".replace(" ", ""))
 )
@@ -22,13 +22,10 @@ print("Number of columns:", len(df.columns))
 
 df.head()
 
-# List every column and its data type.
 df.info()
 
-# Count the 10 most common storm event types.
 display(df["EVENT_TYPE"].value_counts().head(10))
 
-# Find the percentage of missing values in each column.
 missing = df.isna().mean().mul(100).round(2)
 display(missing.sort_values(ascending=False).rename("Missing %"))
 
@@ -40,7 +37,6 @@ for column in ["DAMAGE_PROPERTY", "DAMAGE_CROPS"]:
     print(f"\nMost common values in {column}:")
     print(df[column].value_counts(dropna=False).head(15))
 
-# Inspect a few records with their reported impacts.
 impact_columns = [
     "EVENT_TYPE",
     "DAMAGE_PROPERTY",
@@ -70,7 +66,6 @@ def parse_damage(value):
     except ValueError:
         return float("nan")
 
-# Create numeric damage columns.
 clean_df["PROPERTY_DAMAGE_USD"] = clean_df["DAMAGE_PROPERTY"].apply(parse_damage)
 clean_df["CROP_DAMAGE_USD"] = clean_df["DAMAGE_CROPS"].apply(parse_damage)
 
@@ -120,7 +115,6 @@ low_impact = (
 clean_df.loc[high_impact, "HIGH_IMPACT"] = 1
 clean_df.loc[low_impact, "HIGH_IMPACT"] = 0
 
-# Display counts and percentages for each label.
 labels = clean_df["HIGH_IMPACT"].map({
     0: "Low impact",
     1: "High impact"
@@ -227,7 +221,6 @@ from sklearn.metrics import (
 dummy = DummyClassifier(strategy="most_frequent")
 dummy.fit(X_train, y_train)
 
-# Predict labels for the validation records.
 dummy_predictions = dummy.predict(X_val)
 
 print("DUMMY BASELINE")
@@ -433,7 +426,7 @@ display(
 from pathlib import Path
 
 def prepare_year(year):
-    # Find the uploaded details file for this year.
+    # Require one NOAA details file for this year.
     matches = list(
         DATA_DIR.glob(f"StormEvents_details*d{year}*.csv.gz")
     )
@@ -692,7 +685,7 @@ print("2024 has not been evaluated. These are validation results.")
 
 
 # Compare ordinary and circular time features
-# Train on 2021 and validate on the SAME 2022 records.
+# Compare both time encodings on the same 2022 events.
 # Only time representation changes; labels and model settings stay fixed.
 import numpy as np
 from sklearn.base import clone
