@@ -10,6 +10,12 @@ OUT = ROOT / 'results/wind/window_experiment'
 
 
 def main():
+    snapshot = OUT / 'preserved_artifacts.json'
+    if not snapshot.is_file():
+        raise SystemExit(
+            'Run python src/wind/compare_gust_windows.py first to record the local artifact checksums.'
+        )
+
     data = pd.read_csv(OUT / 'full_window_features.csv')
     accepted = data[data.WINDOW_STATUS.eq('matched')].copy()
     assert not data.EVENT_ID.duplicated().any()
@@ -25,7 +31,7 @@ def main():
         cutoff = pd.Timestamp(row.PREDICTION_CUTOFF_UTC)
         run = pd.Timestamp(row.MODEL_RUN_UTC)
         assert all(run <= pd.Timestamp(s['last_modified']) <= cutoff for s in sources)
-    original = json.loads((OUT / 'preserved_artifacts.json').read_text())
+    original = json.loads(snapshot.read_text())
     for relative, expected in original.items():
         assert hashlib.sha256((ROOT / relative).read_bytes()).hexdigest() == expected
     report = dict(records=len(data), matched=len(accepted), excluded=len(data)-len(accepted),
